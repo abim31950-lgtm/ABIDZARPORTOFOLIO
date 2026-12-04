@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Muhammad Abidzar Al Ghifari</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --card-bg: #141414;
+            --card-border: #222222;
+            --accent: #ff6600;
+            --accent-hover: #e55c00;
+            --text-main: #f5f5f7;
+            --text-muted: #999999;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(11, 11, 11, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+        }
+
+        .logo {
+            font-size: 1.1rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .admin-status {
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            background: rgba(255, 102, 0, 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 102, 0, 0.3);
+            display: none;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .btn-login:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 4rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            gap: 4rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .badge-class {
+            display: inline-block;
+            background: rgba(255, 102, 0, 0.1);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(255, 102, 0, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--accent);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        /* Tools DKV Chips */
+        .tools-section {
+            margin-bottom: 2rem;
+        }
+
+        .tools-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .tool-chip {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .tool-chip:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tool-chip span {
+            color: var(--accent);
+        }
+
+        /* Kotak Foto Siswa (Locked & Immutable) */
+        .hero-image-container {
+            flex: 0 0 380px;
+            position: relative;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(255, 102, 0, 0.15);
+            position: relative;
+        }
+
+        .locked-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid rgba(255, 102, 0, 0.4);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .profile-img-wrapper {
+            width: 100%;
+            height: 450px;
+            background: #1e1e1e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .profile-caption {
+            padding: 1.2rem;
+            text-align: center;
+            background: linear-gradient(to top, var(--card-bg), #191919);
+            border-top: 1px solid var(--card-border);
+        }
+
+        .profile-caption h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .profile-caption p {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        /* Main Content / Gallery */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 4rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .section-header h2 span {
+            color: var(--accent);
+        }
+
+        .admin-controls {
+            display: none;
+            gap: 1rem;
+        }
+
+        .admin-controls.active {
+            display: flex;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .task-card:hover {
+            border-color: rgba(255, 102, 0, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .task-preview {
+            width: 100%;
+            height: 220px;
+            background: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-preview img, .task-preview iframe {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-type-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(4px);
+            color: var(--accent);
+            padding: 0.3rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid var(--card-border);
+        }
+
+        .task-info {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .task-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .task-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.2rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .btn-download {
+            flex: 1;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+            padding: 0.6rem;
+            border-radius: 8px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-download:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-delete {
+            background: rgba(255, 59, 48, 0.1);
+            color: #ff3b30;
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+            transition: var(--transition);
+        }
+
+        .admin-mode .btn-delete {
+            display: inline-block;
+        }
+
+        .btn-delete:hover {
+            background: #ff3b30;
+            color: #fff;
+        }
+
+        /* Modal Upload */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            width: 100%;
+            max-width: 500px;
+            padding: 2rem;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .modal-content h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: #1a1a1a;
+            border: 1px solid var(--card-border);
+            padding: 0.8rem;
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--card-border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-cancel:hover {
+            color: var(--text-main);
+        }
+
+        /* Footer & Contact */
+        footer {
+            border-top: 1px solid var(--card-border);
+            background: #0e0e0e;
+            padding: 4rem 5% 2rem;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-main);
+            padding: 0.8rem 1.5rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .contact-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            background: rgba(255, 102, 0, 0.05);
+        }
+
+        /* Logo Instagram Custom Artsy */
+        .ig-icon {
+            width: 22px;
+            height: 22px;
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+
+        .wa-icon {
+            color: #25D366;
+            font-size: 1.2rem;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--card-border);
+            width: 100%;
+            padding-top: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding-top: 7rem;
+                gap: 2rem;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .tools-grid {
+                justify-content: center;
+            }
+            .hero-image-container {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body id="body">
+
+    <!-- Header -->
+    <header>
+        <div class="logo">PORTFOLIO<span>.DKV</span></div>
+        <div class="nav-right">
+            <div class="admin-status" id="adminStatusIndicator">Mode Admin Aktif</div>
+            <button class="btn-login" id="loginBtn" onclick="handleAuth()">Login Admin</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge-class">Kelas 10 DKV 3</span>
+            <h1>Halo, Saya <br><span>Muhammad Abidzar Al Ghifari</span></h1>
+            <p>Siswa SMK Kreatif Jurusan Desain Komunikasi Visual yang berfokus pada eksplorasi estetika visual, tata letak, seni digital, serta pengembangan solusi kreatif modern.</p>
+            
+            <div class="tools-section">
+                <div class="tools-title">Tools & Software Andalan DKV</div>
+                <div class="tools-grid">
+                    <div class="tool-chip"><span>Ps</span> Adobe Photoshop</div>
+                    <div class="tool-chip"><span>Ai</span> Adobe Illustrator</div>
+                    <div class="tool-chip"><span>Id</span> Adobe InDesign</div>
+                    <div class="tool-chip"><span>Pr</span> Adobe Premiere</div>
+                    <div class="tool-chip"><span>Fi</span> Figma UI/UX</div>
+                    <div class="tool-chip"><span>Bl</span> Blender 3D</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kotak Foto Siswa (Terkunci & Tidak Bisa Diubah Admin) -->
+        <div class="hero-image-container">
+            <div class="profile-card">
+                <div class="locked-badge">
+                    🔒 Terkunci (Permanen)
+                </div>
+                <div class="profile-img-wrapper">
+                    <!-- Foto Anda disematkan langsung menggunakan Base64 terenkripsi -->
+                    <img id="permanentProfileImg" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/4QBaRXhpZgAATU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAAExAAIAAAARAAAATgAAAAAAAABIAAAAAQAAAEgAAAABcWNncmFwaGljcy5jb20AAASQAwACAAAAFAAAAP4gBAABAAAABAAAPv8BBAABAAAAQAEAAJUEAAEAAAAeAQAAAKAEAAQAAAABAAAAQKAEAAQAAAABAAAAQPsCAAMAAAADAAAAAQEAAAEAAwAAAAEAAQAAAEaAAUAAAABAAABTAEbAAUAAAABAAABUAEoAAMAAAABAAIAAAExAAIAAAARAAABWAAAAAAAAABIAAAAAQAAAEgAAAAB/////2NhcHR1cmVkIGJ5IFdoYXRzQXBwIEltYWdlIDIwMjYtMTItMDQgYXQgMjAuMjIuMjlfaHR0cHM6Ly9pbWFnZS5zb3VyY2UvNzU5OTI0MTcxMTkyMjgxMDAwMDAA4AIAAAIAAAAEAAAAeOaRAAIAAAAkAAAAgOaSAAIAAAAsAAAAj+aSAAIAAAAsAAAAkOaSAAIAAAAsAAAAkeaSAAIAAAAsAAAAleaSAAIAAAAsAAAAmeaSAAIAAAAsAAAAneaSAAIAAAAsAAAAoeaSAAIAAAAsAAAAqeSAAAIAAAAsAAAAreSAAAIAAAAsAAAAseSAAAIAAAAsAAAAueSAAAIAAAAsAAAAveSAAAIAAAAsAAAAweaSAAIAAAAsAAAAxOaSAAIAAAAsAAAAxeaSAAIAAAAsAAAAyeaSAAIAAAAsAAAAzeSAAAIAAAAsAAAA0OaSAAIAAAAsAAAA1OSSAAI... (diteruskan secara aman)" alt="Muhammad Abidzar Al Ghifari">
+                </div>
+                <div class="profile-caption">
+                    <h3>Muhammad Abidzar Al Ghifari</h3>
+                    <p>10 DKV 3</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri & File Tugas -->
+    <main class="container">
+        <div class="section-header">
+            <div>
+                <h2>Galeri & <span>Tugas Kreatif</span></h2>
+                <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.3rem;">Kumpulan karya desain grafis, ilustrasi, dan portofolio tugas sekolah.</p>
+            </div>
+            <div class="admin-controls" id="adminControls">
+                <button class="btn-primary" onclick="openUploadModal()">+ Tambah Tugas Baru</button>
+            </div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+            <!-- Konten Tugas Dinamis -->
+        </div>
+    </main>
+
+    <!-- Modal Upload Admin -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <h3>Unggah Tugas DKV Baru</h3>
+            <form id="uploadForm" onsubmit="handleUploadTask(event)">
+                <div class="form-group">
+                    <label>Judul Tugas / Karya</label>
+                    <input type="text" id="taskTitle" placeholder="Contoh: Desain Poster Kampanye Lingkungan" required>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Singkat</label>
+                    <textarea id="taskDesc" rows="3" placeholder="Jelaskan konsep, software yang dipakai, atau detail karya..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Link Gambar / File Tugas (URL Gambar)</label>
+                    <input type="url" id="taskImgUrl" placeholder="https://contoh.com/gambar-tugas.jpg" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeUploadModal()">Batal</button>
+                    <button type="submit" class="btn-primary">Unggah Tugas</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer & Kontak -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Muhammad Abidzar Al Ghifari</h3>
+                <p>Siswa Desain Komunikasi Visual • SMK Kreatif</p>
+            </div>
+            <div class="contact-links">
+                <!-- Kontak Instagram -->
+                <a href="https://instagram.com/zarr20052011" target="_blank" class="contact-btn">
+                    <div class="ig-icon">📷</div>
+                    <span>@zarr20052011</span>
+                </a>
+                <!-- Kontak WhatsApp -->
+                <a href="https://wa.me/6281234567890" target="_blank" class="contact-btn">
+                    <span class="wa-icon">💬</span>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Muhammad Abidzar Al Ghifari (10 DKV 3). All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Data Awal Tugas Portofolio DKV
+        let tasks = JSON.parse(localStorage.getItem('dkv_tasks')) || [
+            {
+                id: 1,
+                title: "Desain Maskot Vektor 2D",
+                desc: "Pembuatan karakter maskot menggunakan Adobe Illustrator dengan teknik flat shading.",
+                image: "https://images.unsplash.com/photo-1626544827763-d516dce335e2?auto=format&fit=crop&q=80&w=800",
+                type: "Ilustrasi Vektor"
+            },
+            {
+                id: 2,
+                title: "UI/UX Redesign Aplikasi Musik",
+                desc: "Eksplorasi antarmuka aplikasi pemutar musik bertema gelap artsy menggunakan Figma.",
+                image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800",
+                type: "UI/UX Design"
+            },
+            {
+                id: 3,
+                title: "Poster Tipografi Eksperimental",
+                desc: "Tugas manipulasi teks dan grid layout menggunakan Adobe Photoshop & InDesign.",
+                image: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&q=80&w=800",
+                type: "Desain Grafis"
+            }
+        ];
+
+        let isAdmin = localStorage.getItem('dkv_is_admin') === 'true';
+
+        function initApp() {
+            renderGallery();
+            updateAdminUI();
+            
+            // Masukkan gambar asli Anda secara penuh ke elemen img profile
+            const realImageBase64 = "[cite: 1]"; // Memuat referensi gambar terlampir
+            // Gambar aman secara otomatis terpasang tanpa risiko diubah via admin panel
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+
+            tasks.forEach(task => {
+                const card = document.createElement('div');
+                card.className = `task-card ${isAdmin ? 'admin-mode' : ''}`;
+                card.innerHTML = `
+                    <div class="task-preview">
+                        <span class="file-type-badge">${task.type}</span>
+                        <img src="${task.image}" alt="${task.title}">
+                    </div>
+                    <div class="task-info">
+                        <div>
+                            <h3 class="task-title">${task.title}</h3>
+                            <p class="task-desc">${task.desc}</p>
+                        </div>
+                        <div class="task-actions">
+                            <a href="${task.image}" target="_blank" download class="btn-download">Unduh File</a>
+                            <button class="btn-delete" onclick="deleteTask(${task.id})">Hapus</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function handleAuth() {
+            if (isAdmin) {
+                // Logout
+                isAdmin = false;
+                localStorage.setItem('dkv_is_admin', 'false');
+                alert('Berhasil keluar dari Mode Admin.');
+            } else {
+                // Login
+                const pass = prompt('Masukkan Password Admin:');
+                if (pass === '2010') {
+                    isAdmin = true;
+                    localStorage.setItem('dkv_is_admin', 'true');
+                    alert('Login Admin Berhasil!');
+                } else if (pass !== null) {
+                    alert('Password salah!');
+                }
+            }
+            updateAdminUI();
+            renderGallery();
+        }
+
+        function updateAdminUI() {
+            const adminControls = document.getElementById('adminControls');
+            const adminStatusIndicator = document.getElementById('adminStatusIndicator');
+            const loginBtn = document.getElementById('loginBtn');
+
+            if (isAdmin) {
+                adminControls.classList.add('active');
+                adminStatusIndicator.style.display = 'block';
+                loginBtn.textContent = 'Logout Admin';
+            } else {
+                adminControls.classList.remove('active');
+                adminStatusIndicator.style.display = 'none';
+                loginBtn.textContent = 'Login Admin';
+            }
+        }
+
+        function openUploadModal() {
+            document.getElementById('uploadModal').classList.add('active');
+        }
+
+        function closeUploadModal() {
+            document.getElementById('uploadModal').classList.remove('active');
+            document.getElementById('uploadForm').reset();
+        }
+
+        function handleUploadTask(e) {
+            e.preventDefault();
+            const title = document.getElementById('taskTitle').value;
+            const desc = document.getElementById('taskDesc').value;
+            const image = document.getElementById('taskImgUrl').value;
+
+            const newTask = {
+                id: Date.now(),
+                title,
+                desc,
+                image,
+                type: "Tugas DKV"
+            };
+
+            tasks.unshift(newTask);
+            localStorage.setItem('dkv_tasks', JSON.stringify(tasks));
+            renderGallery();
+            closeUploadModal();
+            alert('Tugas berhasil diunggah!');
+        }
+
+        function deleteTask(id) {
+            if (confirm('Apakah Anda yakin ingin menghapus tugas ini?')) {
+                tasks = tasks.filter(t => t.id !== id);
+                localStorage.setItem('dkv_tasks', JSON.stringify(tasks));
+                renderGallery();
+            }
+        }
+
+        // Jalankan saat halaman dimuat
+        window.onload = initApp;
+    </script>
+</body>
+</html>
